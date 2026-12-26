@@ -1,0 +1,141 @@
+.shell {
+  display: grid;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.header {
+  grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 30px var(--pad-x);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+
+.logoImage {
+  height: 24px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--ink-soft);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.navLink:hover {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+.active,
+.active:hover {
+  color: #fff;
+  background: var(--accent);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--amber);
+}
+
+.main {
+  grid-area: main;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 82px var(--pad-x) 36px;
+}
+
+.footer {
+  grid-area: footer;
+  padding: 4px var(--pad-x) 6px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 768px) {
+  .header {
+    gap: 4px;
+    padding: 4px 8px;
+  }
+
+  .logoImage {
+    height: 15px;
+  }
+
+  .nav {
+    gap: 1px;
+  }
+
+  .navLink {
+    gap: 3px;
+    padding: 3px 5px;
+    font-size: 10px;
+  }
+
+  .badge {
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    font-size: 10px;
+  }
+
+  .main {
+    padding-top: 16px;
+  }
+
+  .footer {
+    font-size: 11px;
+  }
+}
